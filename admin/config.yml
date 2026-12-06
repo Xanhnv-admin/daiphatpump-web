@@ -16,25 +16,48 @@ collections:
     file: content/products.json
     identifier_field: id
     summary: "{{name}}"
+    thumbnail: image
+    table_columns: [_summary, brand, group, priceNum, bestseller]
+    sortable_fields:
+      - { field: brand, label: Thương hiệu, default_sort: asc }
+      - { field: name, label: Tên sản phẩm }
+      - { field: group, label: Nhóm thiết bị }
+      - { field: priceNum, label: Giá bán }
+    view_groups:
+      groups:
+        - name: brand
+          label: Thương hiệu
+          field: brand
+          collapsed: true
+        - name: group
+          label: Nhóm thiết bị
+          field: group
+          collapsed: true
+      default: brand
+    view_filters:
+      - { label: "Máy bơm nước", field: group, pattern: "^may-bom-nuoc$" }
+      - { label: "Phun sương & Tưới cây", field: group, pattern: "^phun-suong-tuoi$" }
+      - { label: "Phụ kiện & Tủ điện", field: group, pattern: "^phu-kien-tu-dien$" }
+      - { label: "Sản phẩm nổi bật", field: bestseller, pattern: true }
     fields:
-      - { name: id, label: Mã sản phẩm, widget: string }
       - { name: name, label: Tên sản phẩm, widget: string }
+      - { name: image, label: Ảnh sản phẩm, widget: image, required: false }
       - { name: brand, label: Thương hiệu, widget: string }
       - { name: series, label: "Series / Model", widget: string }
-      - { name: image, label: Ảnh sản phẩm, widget: image, required: false }
       - name: images
         label: Ảnh bổ sung
         widget: list
         required: false
         field: { name: image, label: Ảnh, widget: image, required: false }
       - { name: description, label: Mô tả ngắn, widget: text, required: false }
+      - { name: priceNum, label: "Giá bán VNĐ (để trống = Liên hệ báo giá)", widget: number, value_type: int, required: false }
+      - { name: bestseller, label: Sản phẩm nổi bật, widget: boolean, required: false, default: false }
       - { name: power, label: "Công suất (VD: 15 HP (11 kW))", widget: string }
       - { name: head, label: "Cột áp (VD: 51 – 32 m)", widget: string }
       - { name: flow, label: Lưu lượng, widget: string }
       - { name: voltage, label: "Điện áp (VD: 380V / 3 pha)", widget: string }
       - { name: origin, label: Xuất xứ, widget: string, required: false }
       - { name: warranty, label: Bảo hành, widget: string, required: false }
-      - { name: priceNum, label: "Giá bán VNĐ (để trống = Liên hệ báo giá)", widget: number, value_type: int, required: false }
       - name: group
         label: Nhóm thiết bị
         widget: select
@@ -71,7 +94,7 @@ collections:
           - { label: 380V (3 pha), value: 380v }
           - { label: 24V (An toàn / Van từ), value: 24v }
           - { label: Cơ khí (Không dùng điện), value: co }
-      - { name: bestseller, label: Sản phẩm nổi bật, widget: boolean, required: false, default: false }
+      - { name: id, label: Mã sản phẩm, widget: string }
 
   - name: projects
     label: Công trình trang chủ
@@ -79,6 +102,7 @@ collections:
     file: content/projects.json
     identifier_field: title
     summary: "{{title}}"
+    thumbnail: image
     fields:
       - { name: type, label: Loại công trình, widget: string }
       - { name: title, label: Tiêu đề, widget: string }
@@ -94,11 +118,12 @@ collections:
       - { name: equipment, label: Thiết bị, widget: string }
 
   - name: service_projects
-    label: Công trình trang Dịch vụ
+    label: Công trình dịch vụ
     label_singular: Công trình dịch vụ
     file: content/service-projects.json
     identifier_field: title
     summary: "{{title}}"
+    thumbnail: image
     fields:
       - name: category
         label: Nhóm công trình
