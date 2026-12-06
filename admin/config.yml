@@ -6,8 +6,9 @@ backend:
   repo: Xanhnv-admin/daiphatpump-web
   branch: main
 
-media_folder: assets/images/uploads
-public_folder: assets/images/uploads
+site_url: https://xanhnv-admin.github.io/daiphatpump-web
+media_folder: assets/images
+public_folder: assets/images
 
 collections:
   - name: products
