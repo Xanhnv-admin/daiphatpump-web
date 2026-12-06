@@ -28,13 +28,14 @@
   },
   {
     "category": "phun-suong",
-    "type": "Phun sương làm mát công nghiệp",
+    "type": "Phun sương làm mát quán ăn B2B",
     "title": "Hệ thống phun sương cao áp 120 béc giảm nhiệt cho xưởng gia công cơ khí",
     "image": "assets/images/prod-misting.jpg",
+    "images": [],
+    "video": "assets/images/uploads/2026_07_13_11_20_17_IMG_3061.mp4",
     "location": "KCN Vĩnh Lộc, Bình Chánh, TP.HCM",
     "capacity": "Diện tích 650 m², giảm 6°C thực tế",
-    "equipment": "Máy cao áp piston đồng + Ống chịu áp + Béc Inox",
-    "video": "assets/images/uploads/2026_07_13_11_20_17_IMG_3061.mp4"
+    "equipment": "Máy cao áp piston đồng + Ống chịu áp + Béc Inox"
   },
   {
     "category": "toa-nha",
