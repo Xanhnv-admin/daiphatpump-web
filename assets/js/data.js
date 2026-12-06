@@ -32,7 +32,7 @@ window.DAIPHAT_DATA = {
     shortAddress: '244 Hoàng Văn Thụ, P. Tân Sơn Nhất, TP.HCM',
     serviceArea: 'TP.HCM và các tỉnh phía Nam (Bình Dương, Đồng Nai, Long An, Tây Ninh, Bà Rịa – Vũng Tàu)',
     workingHours: 'Thứ 2 đến Thứ 7 (07:30–17:30), kỹ thuật khẩn & Zalo 24/7',
-    mapLink: 'https://www.google.com/maps/search/?api=1&query=244+Ho%C3%A0ng+V%C4%83n+Th%E1%BB%A5,+T%C3%A2n+B%C3%ACnh,+H%E1%BB%93+Ch%C3%AD+Minh'
+    mapLink: 'https://www.google.com/maps/place/C%C3%94NG+TNHH+TH%C6%AF%C6%A0NG+M%E1%BA%A0I+D%E1%BB%8ACH+V%E1%BB%A4+KT+C%C6%A0+%C4%90I%E1%BB%86N+%C4%90%E1%BA%A0I+PH%C3%81T+PUMP/@10.7994151,106.5155411,12z/data=!4m6!3m5!1s0x273527630e221259:0xd8c43a57d5523a33!8m2!3d10.7994489!4d106.65973!16s%2Fg%2F11z482m358'
   },
 
   contacts: [
