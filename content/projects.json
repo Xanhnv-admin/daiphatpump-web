@@ -1,0 +1,35 @@
+[
+  {
+    "type": "Cụm bơm tăng áp tòa nhà",
+    "title": "Lắp đặt cụm 2 bơm tăng áp biến tần Pentax cho Chung cư mini Quận Tân Bình",
+    "image": "assets/images/hero-pump-station.jpg",
+    "location": "Phường 12, Q. Tân Bình, TP.HCM",
+    "capacity": "2 × 7.5 HP, lưu lượng 42 m³/h",
+    "equipment": "Pentax CM + Bình Varem 200L + Tủ biến tần"
+  },
+  {
+    "type": "Trạm bơm PCCC nhà xưởng",
+    "title": "Cung cấp & đấu nối cụm bơm chữa cháy Điện – Diesel – Bù áp KCN Sóng Thần",
+    "image": "assets/images/service-technician.jpg",
+    "location": "TP. Dĩ An, Bình Dương",
+    "capacity": "Bơm chính 50 HP, cột áp 75 m",
+    "equipment": "Pentax CA 65-250A + Tủ PCCC liên động"
+  },
+  {
+    "type": "Hệ thống tưới tự động cảnh quan",
+    "title": "Thi công tưới phun mưa & nhỏ giọt hẹn giờ khu biệt thự Thảo Điền",
+    "image": "assets/images/hero-warehouse.jpg",
+    "location": "TP. Thủ Đức, TP.HCM",
+    "capacity": "Diện tích 1.200 m², chia 6 vùng van",
+    "equipment": "Bơm Ebara 2HP + Van điện từ + Cảm biến mưa"
+  },
+  {
+    "type": "Phun sương làm mát công nghiệp",
+    "title": "Hệ thống phun sương cao áp 120 béc giảm nhiệt cho xưởng gia công cơ khí",
+    "image": "assets/images/prod-misting.jpg",
+    "location": "KCN Vĩnh Lộc, Bình Chánh, TP.HCM",
+    "capacity": "Diện tích 650 m², giảm 6°C thực tế",
+    "equipment": "Máy cao áp piston đồng + Ống chịu áp + Béc Inox",
+    "video": "assets/images/uploads/2026_08_15_16_59_59_IMG_3207.mp4"
+  }
+]

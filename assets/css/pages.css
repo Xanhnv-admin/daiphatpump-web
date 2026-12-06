@@ -1,0 +1,354 @@
+/* ==========================================================================
+   ĐẠI PHÁT PUMP — Phase 4: Services, Projects & Contact Pages
+   Deep Navy (#223F92) & Pale Blue-Grey Theme · Wix Madefor Display
+   ========================================================================== */
+
+/* 1. Page Intro Header */
+.page-banner {
+  background-color: var(--bg-ice);
+  border-bottom: 1px solid #D9E4F5;
+  padding-block: 26px;
+}
+
+.page-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.page-banner-title {
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 700;
+  color: var(--brand-navy);
+  margin-bottom: 6px;
+}
+
+.page-banner-sub {
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+  max-width: 68ch;
+}
+
+.page-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* 2. Services Detail Cards & Pricing Table */
+.service-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.service-detail-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--brand-green);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.service-detail-card--signal {
+  border-top-color: var(--accent-red);
+}
+
+.service-detail-card h3 {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--brand-navy);
+}
+
+.service-detail-card p {
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+.service-check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--ink-primary);
+  margin-bottom: 6px;
+}
+
+.service-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.service-check-icon {
+  color: var(--brand-sky-dark);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.service-meta-note {
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.service-meta-note--urgent {
+  font-size: 13px;
+  color: var(--accent-red);
+  font-weight: 600;
+}
+
+.service-card-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Transparent Reference Pricing Table */
+.pricing-table-wrap {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+}
+
+.pricing-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 600px;
+}
+
+.pricing-section-title {
+  font-size: 17px;
+  color: var(--brand-navy);
+  margin-bottom: 12px;
+}
+
+.pricing-table th {
+  background-color: var(--brand-sky-dark);
+  color: #FFFFFF;
+  text-align: left;
+  padding: 10px 14px;
+  font-weight: 600;
+}
+
+.pricing-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--ink-primary);
+}
+
+.pricing-table tr:nth-child(even) td {
+  background-color: var(--bg-surface-soft);
+}
+
+.pricing-amount {
+  font-weight: 700;
+  color: var(--accent-red);
+  white-space: nowrap;
+}
+
+/* 3. Project Filter Bar */
+.project-filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.project-filter-btn {
+  padding: 7px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.project-filter-btn:hover {
+  border-color: var(--brand-sky);
+  color: var(--brand-sky-dark);
+}
+
+.project-filter-btn.is-active {
+  background-color: var(--brand-green-dark);
+  border-color: var(--brand-green-dark);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.project-filter-btn:active,
+.faq-trigger:active {
+  transform: scale(0.98);
+}
+
+/* 4. FAQ Accordion */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 860px;
+}
+
+.faq-item {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border: 0;
+  background-color: #FFFFFF;
+  text-align: left;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--brand-navy);
+}
+
+.faq-trigger:hover {
+  background-color: var(--bg-ice);
+}
+
+.faq-icon {
+  font-size: 18px;
+  color: var(--brand-green-dark);
+  flex-shrink: 0;
+}
+
+.faq-panel {
+  padding: 0 16px 14px;
+  font-size: 14px;
+  color: var(--ink-secondary);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 12px;
+}
+
+.faq-panel[hidden] {
+  display: none;
+}
+
+/* 5. Contact Page Layout */
+.contact-channels-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+
+.contact-channel-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--brand-green);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contact-channel-role {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.contact-channel-phone {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--accent-red);
+}
+
+.contact-channel-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.contact-main-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.legal-profile-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+}
+
+.legal-profile-card h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--brand-navy);
+  margin-bottom: 12px;
+}
+
+.legal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.legal-table th,
+.legal-table td {
+  padding: 9px 12px;
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+
+.legal-table th {
+  width: 34%;
+  background-color: var(--bg-surface-soft);
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.legal-map-title {
+  font-size: 15.5px;
+  color: var(--brand-navy);
+  margin-bottom: 10px;
+}
+
+.map-large-frame {
+  width: 100%;
+  height: 310px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface-soft);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1023px) {
+  .service-detail-grid,
+  .contact-channels-grid,
+  .contact-main-grid {
+    grid-template-columns: 1fr;
+  }
+}

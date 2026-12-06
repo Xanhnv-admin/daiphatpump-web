@@ -1,0 +1,148 @@
+/* ==========================================================================
+   ĐẠI PHÁT PUMP — Readability scale (tăng cỡ chữ toàn site cho dễ đọc)
+   File này load sau cùng trên mọi trang để ghi đè cỡ chữ nhỏ.
+   ========================================================================== */
+
+/* Base */
+body {
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* Buttons */
+.btn { font-size: 14.5px; }
+.btn-sm { font-size: 13.5px; }
+
+/* Topbar + header */
+.topbar { font-size: 13px; }
+.brand-text-title { font-size: 22px; }
+.brand-text-sub { font-size: 12px; }
+.brand-logo { width: auto; height: 54px; flex-shrink: 0; }
+.search-select { font-size: 14px; }
+.search-input { font-size: 15px; }
+.search-submit { font-size: 14px; }
+.search-tags { font-size: 13px; }
+.search-tag-btn { font-size: 12.5px; }
+.header-hotline-label { font-size: 12.5px; }
+.header-hotline-num { font-size: 22px; }
+.nav-link { font-size: 15px; }
+.nav-cta-quote { font-size: 13.5px; }
+.mobile-drawer-link { font-size: 15px; }
+
+/* Sidebar widgets */
+.widget-header { font-size: 15.5px; }
+.support-role { font-size: 13px; }
+.support-phone { font-size: 15.5px; }
+.zalo-pill { font-size: 13px; }
+.category-nav-btn { font-size: 14.5px; }
+.category-count { font-size: 12.5px; }
+.brand-chip { font-size: 13.5px; }
+.bestseller-title { font-size: 14px; }
+.bestseller-spec { font-size: 12.5px; }
+.bestseller-price { font-size: 13.5px; }
+
+/* Hero + pillars */
+.hero-title { font-size: clamp(26px, 2.4vw, 32px); }
+.hero-desc { font-size: 15.5px; }
+.hero-trust-item { font-size: 14.5px; }
+.hero-slide-caption { font-size: 13.5px; }
+.pillar-title { font-size: 15.5px; }
+.pillar-sub { font-size: 13.5px; }
+
+/* Catalog blocks + product cards */
+.catalog-block-title,
+.catalog-block-title--navy { font-size: 21px; }
+.filter-tab { font-size: 13.5px; }
+.view-more-link { font-size: 14px; }
+.product-card-title { font-size: 15px; min-height: 42px; }
+.product-specs-mini { font-size: 13px; }
+.product-card-price { font-size: 16px; }
+.product-brand-badge,
+.product-series-tag,
+.product-video-badge { font-size: 11.5px; }
+.search-results-title { font-size: 17px; }
+.search-empty { font-size: 15px; }
+
+/* Sections */
+.band-title { font-size: clamp(23px, 2.2vw, 28px); }
+.band-lead { font-size: 15.5px; }
+.service-box h3 { font-size: 16px; }
+.service-box p { font-size: 14px; }
+.process-num { font-size: 13px; }
+.process-step strong { font-size: 15px; }
+.process-step span { font-size: 13.5px; }
+.services-photo-caption { font-size: 13.5px; }
+.project-type { font-size: 12.5px; }
+.project-title { font-size: 15.5px; }
+.project-meta { font-size: 13.5px; }
+.trust-card h3 { font-size: 16.5px; }
+.trust-card p { font-size: 14.5px; }
+.article-tag { font-size: 12.5px; }
+.article-title { font-size: 16.5px; }
+.article-excerpt { font-size: 14.5px; }
+
+/* Forms + modals */
+.quote-card-title { font-size: 19px; }
+.quote-card-sub { font-size: 14.5px; }
+.form-label { font-size: 14px; }
+.form-control { font-size: 15.5px; }
+.form-feedback { font-size: 13.5px; }
+.field-error { font-size: 13px; }
+.modal-header h3 { font-size: 16.5px; }
+.qv-price { font-size: 20px; }
+.qv-spec-table { font-size: 14.5px; }
+.pd-spec-table { font-size: 14.5px; }
+
+/* Catalog page */
+.breadcrumb-bar { font-size: 14px; }
+.filter-label { font-size: 13.5px; }
+.filter-select { font-size: 14.5px; }
+.filter-checkbox-label { font-size: 14px; }
+.filter-reset-btn { font-size: 13.5px; }
+.catalog-toolbar-title { font-size: 22px; }
+.catalog-count-badge { font-size: 14px; }
+.sort-wrap { font-size: 14px; }
+.sort-select { font-size: 14.5px; }
+.filter-chip { font-size: 13.5px; }
+.catalog-empty h3 { font-size: 17px; }
+.catalog-empty p { font-size: 14.5px; }
+.catalog-consult-banner h3 { font-size: 17px; }
+.catalog-consult-banner p { font-size: 14.5px; }
+.mobile-filter-toggle { font-size: 14.5px; }
+
+/* Product detail */
+.pd-title { font-size: clamp(24px, 2.3vw, 29px); }
+.pd-badge { font-size: 13px; }
+.pd-price { font-size: 25px; }
+.pd-vat-note { font-size: 13px; }
+.pd-callback-title { font-size: 14px; }
+.pd-zalo-btn strong { font-size: 14px; }
+.pd-zalo-btn span { font-size: 12px; }
+.pd-zalo-label { font-size: 13.5px; }
+.pd-tab-btn { font-size: 14.5px; }
+.pd-prose { font-size: 15.5px; }
+.pd-prose h3 { font-size: 17px; }
+.pd-zoom-hint { font-size: 12.5px; }
+.lightbox-caption { font-size: 14.5px; }
+
+/* Services / projects / contact pages */
+.page-banner-title { font-size: clamp(26px, 2.6vw, 32px); }
+.page-banner-sub { font-size: 15.5px; }
+.service-detail-card h3 { font-size: 18px; }
+.service-detail-card p { font-size: 15px; }
+.service-check-list { font-size: 14.5px; }
+.pricing-table { font-size: 15px; }
+.project-filter-btn { font-size: 14.5px; }
+.faq-trigger { font-size: 15.5px; }
+.faq-panel { font-size: 15px; }
+.contact-channel-role { font-size: 14px; }
+.contact-channel-phone { font-size: 23px; }
+.legal-profile-card h2 { font-size: 19px; }
+.legal-table { font-size: 15px; }
+
+/* Footer */
+.site-footer { font-size: 14.5px; }
+.footer-col-title { font-size: 15px; }
+.footer-company-name { font-size: 17px; }
+.footer-bottom { font-size: 13.5px; }
+.footer-logo { width: auto; height: 72px; margin-bottom: 10px; }

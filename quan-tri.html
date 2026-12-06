@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Quản trị nội dung — Đại Phát Pump</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; background: #f4f5f7; color: #222; }
+  header {
+    position: sticky; top: 0; z-index: 10; background: #004e8c; color: #fff;
+    padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  }
+  header h1 { font-size: 17px; margin: 0; flex: 1 1 auto; }
+  header p { margin: 2px 0 0; font-size: 12.5px; opacity: .9; flex-basis: 100%; }
+  .btn { border: 0; border-radius: 4px; padding: 9px 14px; font-weight: 700; cursor: pointer; font-size: 13.5px; }
+  .btn-save { background: #d91d1d; color: #fff; }
+  .btn-save:hover { background: #b51515; }
+  .btn-add { background: #006ec4; color: #fff; }
+  .btn-small { background: #eef2f6; color: #004e8c; padding: 6px 10px; font-size: 12.5px; }
+  .btn-danger { background: #fff2f2; color: #b51515; }
+  .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #0099ff; outline-offset: 2px; }
+  #status { font-size: 13px; font-weight: 600; }
+  #status.ok { color: #bff3d4; }
+  #status.err { color: #ffd2d2; }
+  nav.tabs { display: flex; gap: 8px; flex-wrap: wrap; padding: 14px 16px 0; }
+  .tab-btn { background: #fff; border: 1px solid #d0d7de; color: #004e8c; }
+  .tab-btn.is-active { background: #006ec4; border-color: #006ec4; color: #fff; }
+  main { padding: 14px 16px 40px; max-width: 1100px; margin: 0 auto; }
+  .hint { font-size: 13px; color: #4a4a4a; background: #ecf7ff; border: 1px solid #bce0fd; border-radius: 4px; padding: 10px 12px; }
+  .item { background: #fff; border: 1px solid #dfe3e8; border-top: 3px solid #0099ff; border-radius: 4px; padding: 14px; margin-top: 14px; }
+  .item-head { display: flex; gap: 6px; align-items: center; margin-bottom: 10px; }
+  .item-title { flex: 1 1 auto; font-weight: 700; color: #004e8c; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .field.wide { grid-column: 1 / -1; }
+  .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; color: #333; }
+  .field input[type="text"], .field input[type="number"], .field select, .field textarea {
+    width: 100%; padding: 8px 10px; border: 1px solid #c8d0d8; border-radius: 4px; font: inherit; font-size: 14px; background: #fff;
+  }
+  .field textarea { min-height: 64px; resize: vertical; }
+  .field .check { display: flex; align-items: center; gap: 8px; padding-top: 24px; font-weight: 600; }
+  .field .check input { width: 18px; height: 18px; accent-color: #006ec4; }
+  .img-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-start; }
+  .img-row input[type="text"] { flex: 1 1 220px; }
+  .img-preview { width: 96px; height: 72px; object-fit: cover; border: 1px solid #dfe3e8; border-radius: 4px; background: #f7f9fb; display: none; }
+  .img-preview.show { display: block; }
+  .upload-btn { display: inline-block; background: #006ec4; color: #fff; border-radius: 4px; padding: 8px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .upload-btn input { display: none; }
+  .img-thumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .img-thumb { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+  .img-thumb .img-preview { display: block; }
+  .bulk-path { font-size: 11px; word-break: break-all; max-width: 150px; }
+  .import-box { margin-top: 10px; }
+  .import-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  .import-row select { padding: 8px 10px; border: 1px solid #c8d0d8; border-radius: 4px; font: inherit; font-size: 13.5px; background: #fff; }
+  #import-status, #bulk-status { font-size: 13px; font-weight: 600; }
+  #import-status.ok, #bulk-status.ok { color: #0e7a45; }
+  #import-status.err, #bulk-status.err { color: #b51515; }
+  @media (max-width: 700px) { .fields { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Quản trị nội dung — Đại Phát Pump</h1>
+  <button type="button" class="btn btn-save" id="btn-save">Lưu thay đổi</button>
+  <span id="status" role="status" aria-live="polite"></span>
+  <p>Sửa xong bấm <strong>Lưu thay đổi</strong>, rồi tải lại trang web để xem kết quả. Dữ liệu lưu vào <code>content/products.json</code>, <code>content/projects.json</code>, <code>content/service-projects.json</code>.</p>
+</header>
+
+<nav class="tabs" aria-label="Chọn mục quản trị">
+  <button type="button" class="btn tab-btn is-active" data-tab="products">Sản phẩm</button>
+  <button type="button" class="btn tab-btn" data-tab="projects">Công trình trang chủ</button>
+  <button type="button" class="btn tab-btn" data-tab="serviceProjects">Công trình trang Dịch vụ</button>
+  <button type="button" class="btn btn-add" id="btn-add">+ Thêm mục mới</button>
+</nav>
+
+<main>
+  <p class="hint">Giá bán: nhập số tiền (VD: 1680000). Để trống là hiện “Liên hệ báo giá”. Các trường kỹ thuật cũ (giá chữ, mã HP...) web tự tính lại khi tải trang, không cần sửa ở đây. Nhớ bấm <strong>Lưu thay đổi</strong> sau khi sửa.</p>
+  <section class="hint import-box" aria-label="Nhập hàng loạt bằng Excel">
+    <strong>Thêm hàng loạt bằng Excel/CSV:</strong> tải file mẫu về điền, rồi chọn file để nhập — áp dụng cho mục đang chọn ở trên (Sản phẩm / Công trình).
+    <div class="import-row">
+      <button type="button" class="btn btn-small" id="btn-template">Tải file mẫu</button>
+      <label class="upload-btn">Chọn file Excel/CSV
+        <input type="file" id="import-file" accept=".xlsx,.xls,.csv">
+      </label>
+      <select id="import-mode" aria-label="Chế độ nhập">
+        <option value="upsert" selected>Cập nhật theo mã/tên + thêm mới nếu chưa có</option>
+        <option value="append">Thêm mới tất cả</option>
+      </select>
+      <span id="import-status" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="hint import-box" aria-label="Tải hàng loạt ảnh và video">
+    <strong>Tải ảnh/video hàng loạt:</strong> chọn nhiều file cùng lúc (ảnh + video) — file sẽ vào thư mục <code>assets/images/uploads/</code>. Sau đó dán đường dẫn vào ô Ảnh/Video của từng mục hoặc vào cột Ảnh/Video trong Excel. Riêng ô ảnh chính trong form cũng chọn được nhiều ảnh: ảnh đầu tiên làm bìa, các ảnh còn lại tự vào mục “Ảnh bổ sung”.
+    <div class="import-row">
+      <label class="upload-btn">Chọn nhiều ảnh/video
+        <input type="file" id="bulk-files" multiple accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif,.mp4,.webm,.mov">
+      </label>
+      <span id="bulk-status" role="status" aria-live="polite"></span>
+    </div>
+    <div id="bulk-list" class="img-thumbs"></div>
+  </section>
+  <div id="list"></div>
+</main>
+
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var state = { products: [], projects: [], serviceProjects: [] };
+  var currentTab = 'products';
+
+  var select = function (pairs) {
+    return pairs.map(function (p) { return { value: p[0], label: p[1] }; });
+  };
+
+  var PRODUCT_FIELDS = [
+    { k: 'id', label: 'Mã sản phẩm (giữ nguyên, dùng trong link chi tiết)' },
+    { k: 'name', label: 'Tên sản phẩm', wide: true },
+    { k: 'brand', label: 'Thương hiệu' },
+    { k: 'series', label: 'Series / Model' },
+    { k: 'image', label: 'Ảnh sản phẩm', image: true, wide: true },
+    { k: 'images', label: 'Ảnh bổ sung (chọn nhiều ảnh cùng lúc)', images: true, wide: true },
+    { k: 'description', label: 'Mô tả ngắn', textarea: true, wide: true },
+    { k: 'power', label: 'Công suất (VD: 15 HP (11 kW))' },
+    { k: 'head', label: 'Cột áp (VD: 51 – 32 m)' },
+    { k: 'flow', label: 'Lưu lượng' },
+    { k: 'voltage', label: 'Điện áp (VD: 380V / 3 pha)' },
+    { k: 'origin', label: 'Xuất xứ' },
+    { k: 'warranty', label: 'Bảo hành' },
+    { k: 'priceNum', label: 'Giá bán VNĐ (để trống = Liên hệ báo giá)', type: 'number' },
+    { k: 'group', label: 'Nhóm thiết bị', options: select([['may-bom-nuoc','Máy bơm nước'],['phun-suong-tuoi','Phun sương & Tưới cây'],['phu-kien-tu-dien','Phụ kiện & Tủ điện']]) },
+    { k: 'subGroup', label: 'Nhóm chi tiết', options: select([['dan-dung','Bơm dân dụng & tăng áp'],['cong-nghiep','Bơm công nghiệp ly tâm'],['pccc','Bơm chữa cháy PCCC'],['bom-chim','Bơm chìm hút bùn / thải'],['bom-giang-khoan','Bơm hỏa tiễn giếng khoan'],['bom-hoa-chat','Bơm hóa chất & định lượng'],['bom-ho-ca','Bơm hồ cá & tiểu cảnh'],['phun-suong','Máy phun sương làm mát'],['tuoi-cay','Hệ thống tưới cây tự động'],['phu-kien','Bình tích áp & Phụ kiện'],['tu-dien','Tủ điện điều khiển cụm bơm']]) },
+    { k: 'hpRange', label: 'Dải công suất (bộ lọc)', options: select([['duoi-1hp','Dưới 1 HP'],['1-5hp','Từ 1 – 5 HP'],['5-20hp','Từ 5 – 20 HP'],['tren-20hp','Trên 20 HP'],['khac','Phụ kiện / Van / Tủ điện']]) },
+    { k: 'voltageCode', label: 'Mã điện áp (bộ lọc)', options: select([['220v','220V (1 pha)'],['380v','380V (3 pha)'],['24v','24V'],['co','Cơ khí']]) },
+    { k: 'bestseller', label: 'Sản phẩm nổi bật', type: 'checkbox' }
+  ];
+
+  var PROJECT_FIELDS = [
+    { k: 'type', label: 'Loại công trình' },
+    { k: 'title', label: 'Tiêu đề', wide: true },
+    { k: 'image', label: 'Ảnh công trình', image: true, wide: true },
+    { k: 'images', label: 'Ảnh bổ sung (chọn nhiều ảnh cùng lúc)', images: true, wide: true },
+    { k: 'video', label: 'Video công trình (mp4/webm, tùy chọn — nên dưới 30MB)', video: true, wide: true },
+    { k: 'location', label: 'Địa điểm' },
+    { k: 'capacity', label: 'Quy mô' },
+    { k: 'equipment', label: 'Thiết bị' }
+  ];
+
+  var SERVICE_FIELDS = [
+    { k: 'category', label: 'Nhóm công trình', options: select([['toa-nha','Cụm bơm tòa nhà'],['pccc','Trạm bơm PCCC'],['tuoi-cay','Tưới tự động'],['phun-suong','Phun sương công nghiệp']]) }
+  ].concat(PROJECT_FIELDS);
+
+  function fieldsFor(tab) {
+    if (tab === 'products') return PRODUCT_FIELDS;
+    if (tab === 'serviceProjects') return SERVICE_FIELDS;
+    return PROJECT_FIELDS;
+  }
+
+  function blankItem(tab) {
+    if (tab === 'products') {
+      return { id: '', name: '', brand: '', series: '', image: '', images: [], description: '', power: '', head: '', flow: '', voltage: '', origin: '', warranty: '', priceNum: null, group: 'may-bom-nuoc', subGroup: 'dan-dung', hpRange: 'khac', voltageCode: '220v', bestseller: false };
+    }
+    if (tab === 'serviceProjects') {
+      return { category: 'toa-nha', type: '', title: '', image: '', images: [], video: '', location: '', capacity: '', equipment: '' };
+    }
+    return { type: '', title: '', image: '', images: [], video: '', location: '', capacity: '', equipment: '' };
+  }
+
+  function esc(str) {
+    return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function setStatus(msg, ok) {
+    var el = document.getElementById('status');
+    el.textContent = msg;
+    el.className = ok ? 'ok' : 'err';
+  }
+
+  function uploadFilePath(file) {
+    var prepared = Promise.resolve(file);
+    if (file.type && file.type.indexOf('image/') === 0 && file.type !== 'image/gif' && window.createImageBitmap) {
+      prepared = createImageBitmap(file)
+        .then(function (bitmap) {
+          /* Tự động chuẩn hoá ảnh: cắt viền trống/trắng, đặt vật phẩm vừa
+             khung vuông 880x880 trong canvas 1000x1000 để ảnh nào cũng
+             hiển thị to nhỏ đều nhau. Ảnh nền trong suốt giữ nguyên
+             trong suốt (xuất WebP), ảnh nền trắng xuất JPG. */
+          var scanScale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+          var sw = Math.max(1, Math.round(bitmap.width * scanScale));
+          var sh = Math.max(1, Math.round(bitmap.height * scanScale));
+          var scanCanvas = document.createElement('canvas');
+          scanCanvas.width = sw;
+          scanCanvas.height = sh;
+          var sctx = scanCanvas.getContext('2d');
+          sctx.drawImage(bitmap, 0, 0, sw, sh);
+          var data = null;
+          try { data = sctx.getImageData(0, 0, sw, sh).data; } catch (e) { data = null; }
+          var minX = sw, minY = sh, maxX = -1, maxY = -1, hasTransparent = false;
+          if (data) {
+            for (var y = 0; y < sh; y++) {
+              for (var x = 0; x < sw; x++) {
+                var idx = (y * sw + x) * 4;
+                var a = data[idx + 3];
+                if (a < 250) hasTransparent = true;
+                var isContent = a >= 10 && !(data[idx] >= 248 && data[idx + 1] >= 248 && data[idx + 2] >= 248);
+                if (isContent) {
+                  if (x < minX) minX = x;
+                  if (y < minY) minY = y;
+                  if (x > maxX) maxX = x;
+                  if (y > maxY) maxY = y;
+                }
+              }
+            }
+          }
+          var sx = 0, sy = 0, scw = bitmap.width, sch = bitmap.height;
+          var bboxArea = maxX >= 0 ? (maxX - minX + 1) * (maxY - minY + 1) : 0;
+          if (maxX >= 0 && bboxArea >= sw * sh * 0.02) {
+            var inv = 1 / scanScale;
+            sx = minX * inv;
+            sy = minY * inv;
+            scw = (maxX - minX + 1) * inv;
+            sch = (maxY - minY + 1) * inv;
+            var marginX = scw * 0.03, marginY = sch * 0.03;
+            sx = Math.max(0, sx - marginX);
+            sy = Math.max(0, sy - marginY);
+            scw = Math.min(bitmap.width - sx, scw + marginX * 2);
+            sch = Math.min(bitmap.height - sy, sch + marginY * 2);
+          }
+          var OUT = 1000, FIT = 880;
+          var fitScale = Math.min(FIT / scw, FIT / sch);
+          var dw = Math.max(1, Math.round(scw * fitScale));
+          var dh = Math.max(1, Math.round(sch * fitScale));
+          var canvas = document.createElement('canvas');
+          canvas.width = OUT;
+          canvas.height = OUT;
+          var ctx = canvas.getContext('2d');
+          if (!hasTransparent) {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, OUT, OUT);
+          }
+          ctx.drawImage(bitmap, sx, sy, scw, sch, (OUT - dw) / 2, (OUT - dh) / 2, dw, dh);
+          var outType = hasTransparent ? 'image/webp' : 'image/jpeg';
+          var outExt = hasTransparent ? '.webp' : '.jpg';
+          return new Promise(function (resolve) {
+            canvas.toBlob(function (blob) {
+              if (blob) {
+                resolve(new File([blob], file.name.replace(/\.[^.]+$/, outExt), { type: outType }));
+              } else {
+                resolve(file);
+              }
+            }, outType, 0.88);
+          });
+        })
+        .catch(function () { return file; });
+    }
+    return prepared.then(function (uploadFile) {
+      return new Promise(function (resolve, reject) {
+        var reader = new FileReader();
+        reader.onload = function () {
+          fetch('/__admin/api/upload', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ filename: uploadFile.name, data: reader.result })
+          })
+            .then(function (r) { return r.json(); })
+            .then(function (res) {
+              if (res.ok) resolve(res.path);
+              else reject(new Error(res.error || 'Tải file lỗi'));
+            })
+            .catch(reject);
+        };
+        reader.onerror = function () { reject(new Error('Đọc file lỗi')); };
+        reader.readAsDataURL(uploadFile);
+      });
+    });
+  }
+
+  function uploadImage(file, inputEl, previewEl, item, fieldKey) {
+    uploadFilePath(file)
+      .then(function (path) {
+        item[fieldKey] = path;
+        inputEl.value = path;
+        previewEl.src = '/' + path;
+        previewEl.classList.add('show');
+        setStatus('Đã tải file: ' + path + ' — đang lưu...', true);
+        save().catch(function () {});
+      })
+      .catch(function (err) { setStatus('Tải file lỗi: ' + err.message, false); });
+  }
+
+  function renderField(item, field) {
+    var wrap = document.createElement('div');
+    wrap.className = 'field' + (field.wide ? ' wide' : '');
+    var label = document.createElement('label');
+    label.textContent = field.label;
+    wrap.appendChild(label);
+
+    if (field.type === 'checkbox') {
+      var checkWrap = document.createElement('div');
+      checkWrap.className = 'check';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = !!item[field.k];
+      cb.addEventListener('change', function () { item[field.k] = cb.checked; });
+      var span = document.createElement('span');
+      span.textContent = 'Có — hiện ở khối nổi bật';
+      checkWrap.appendChild(cb);
+      checkWrap.appendChild(span);
+      wrap.appendChild(checkWrap);
+      return wrap;
+    }
+
+    if (field.images) {
+      if (!Array.isArray(item.images)) item.images = [];
+      var multiRow = document.createElement('div');
+      multiRow.className = 'img-row';
+      var multiLabel = document.createElement('label');
+      multiLabel.className = 'upload-btn';
+      multiLabel.textContent = 'Tải nhiều ảnh lên';
+      var multiInput = document.createElement('input');
+      multiInput.type = 'file';
+      multiInput.multiple = true;
+      multiInput.accept = 'image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif';
+      multiInput.addEventListener('change', function () {
+        var files = Array.prototype.slice.call(multiInput.files || []);
+        if (!files.length) return;
+        setStatus('Đang tải lên ' + files.length + ' ảnh...', true);
+        var failed = 0;
+        var chain = Promise.resolve();
+        files.forEach(function (file) {
+          chain = chain.then(function () {
+            /* Dùng chung uploadFilePath để ảnh bổ sung cũng được tự động
+               chuẩn hoá khung vuông như ảnh bìa. */
+            return uploadFilePath(file)
+              .then(function (path) { item.images.push(path); })
+              .catch(function () { failed++; });
+          });
+        });
+        chain.then(function () {
+          render();
+          if (failed > 0) {
+            setStatus('Có ' + failed + ' file tải lỗi (ảnh HEIC cần đổi sang JPG trước). Đang lưu các ảnh còn lại...', false);
+          } else {
+            setStatus('Đã tải ' + files.length + ' ảnh — đang lưu...', true);
+          }
+          save();
+        });
+      });
+      multiLabel.appendChild(multiInput);
+      multiRow.appendChild(multiLabel);
+      wrap.appendChild(multiRow);
+
+      var thumbs = document.createElement('div');
+      thumbs.className = 'img-thumbs';
+      item.images.forEach(function (p, idx) {
+        var thumbWrap = document.createElement('div');
+        thumbWrap.className = 'img-thumb';
+        var thumbImg = document.createElement('img');
+        thumbImg.className = 'img-preview show';
+        thumbImg.alt = '';
+        thumbImg.src = '/' + p;
+        var delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn btn-small btn-danger';
+        delBtn.textContent = 'Xóa ảnh';
+        delBtn.addEventListener('click', function () {
+          item.images.splice(idx, 1);
+          render();
+          save();
+        });
+        thumbWrap.appendChild(thumbImg);
+        thumbWrap.appendChild(delBtn);
+        thumbs.appendChild(thumbWrap);
+      });
+      wrap.appendChild(thumbs);
+      return wrap;
+    }
+
+    if (field.image || field.video) {
+      var row = document.createElement('div');
+      row.className = 'img-row';
+      var input = document.createElement('input');
+      input.type = 'text';
+      input.value = item[field.k] || '';
+      input.placeholder = field.video ? 'Đường dẫn video hoặc bấm Tải video lên' : 'Đường dẫn ảnh hoặc bấm Tải ảnh lên';
+      input.addEventListener('input', function () {
+        item[field.k] = input.value;
+        preview.src = input.value ? '/' + input.value : '';
+        preview.classList.toggle('show', !!input.value);
+      });
+      var upLabel = document.createElement('label');
+      upLabel.className = 'upload-btn';
+      upLabel.textContent = field.video ? 'Tải video lên' : 'Tải ảnh lên (chọn nhiều được)';
+      var fileInput = document.createElement('input');
+      fileInput.type = 'file';
+      fileInput.accept = field.video ? 'video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov' : 'image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif';
+      fileInput.multiple = !field.video;
+      fileInput.addEventListener('change', function () {
+        var files = Array.prototype.slice.call(fileInput.files || []);
+        if (!files.length) return;
+        if (field.video || files.length === 1) {
+          uploadImage(files[0], input, preview, item, field.k);
+          return;
+        }
+        setStatus('Đang tải lên ' + files.length + ' ảnh...', true);
+        var paths = [];
+        var failed = 0;
+        var chain = Promise.resolve();
+        files.forEach(function (file) {
+          chain = chain.then(function () {
+            return uploadFilePath(file)
+              .then(function (p) { paths.push(p); })
+              .catch(function () { failed++; });
+          });
+        });
+        chain.then(function () {
+          if (!paths.length) {
+            setStatus('Tải ảnh lỗi hết — hãy đổi ảnh HEIC sang JPG rồi thử lại.', false);
+            return;
+          }
+          item[field.k] = paths[0];
+          if (!Array.isArray(item.images)) item.images = [];
+          paths.slice(1).forEach(function (p) {
+            if (item.images.indexOf(p) < 0) item.images.push(p);
+          });
+          render();
+          setStatus('Đã tải ' + paths.length + ' ảnh (ảnh đầu làm bìa, còn lại vào Ảnh bổ sung)' + (failed ? ' — lỗi ' + failed + ' file' : '') + ' — đang lưu...', failed === 0);
+          save().catch(function () {});
+        });
+      });
+      upLabel.appendChild(fileInput);
+      var preview = field.video ? document.createElement('video') : document.createElement('img');
+      preview.className = 'img-preview' + (item[field.k] ? ' show' : '');
+      if (field.video) {
+        preview.controls = true;
+        preview.preload = 'metadata';
+        preview.muted = true;
+      } else {
+        preview.alt = '';
+        preview.onerror = function () { preview.classList.remove('show'); };
+      }
+      if (item[field.k]) preview.src = '/' + item[field.k];
+      row.appendChild(input);
+      row.appendChild(upLabel);
+      row.appendChild(preview);
+      wrap.appendChild(row);
+      return wrap;
+    }
+
+    var control;
+    if (field.options) {
+      control = document.createElement('select');
+      field.options.forEach(function (opt) {
+        var o = document.createElement('option');
+        o.value = opt.value;
+        o.textContent = opt.label;
+        control.appendChild(o);
+      });
+      control.value = item[field.k] || '';
+      control.addEventListener('change', function () { item[field.k] = control.value; });
+    } else if (field.textarea) {
+      control = document.createElement('textarea');
+      control.value = item[field.k] || '';
+      control.addEventListener('input', function () { item[field.k] = control.value; });
+    } else {
+      control = document.createElement('input');
+      control.type = field.type === 'number' ? 'number' : 'text';
+      if (field.type === 'number') control.min = '0';
+      control.value = item[field.k] == null ? '' : item[field.k];
+      control.addEventListener('input', function () {
+        if (field.type === 'number') {
+          item[field.k] = control.value === '' ? null : Number(control.value);
+        } else {
+          item[field.k] = control.value;
+        }
+      });
+    }
+    wrap.appendChild(control);
+    return wrap;
+  }
+
+  function render() {
+    var list = document.getElementById('list');
+    list.innerHTML = '';
+    var items = state[currentTab] || [];
+    var fields = fieldsFor(currentTab);
+
+    items.forEach(function (item, idx) {
+      var card = document.createElement('article');
+      card.className = 'item';
+
+      var head = document.createElement('div');
+      head.className = 'item-head';
+      var title = document.createElement('span');
+      title.className = 'item-title';
+      title.textContent = '#' + (idx + 1) + ' — ' + (item.name || item.title || item.id || 'Chưa đặt tên');
+      head.appendChild(title);
+
+      var btnUp = document.createElement('button');
+      btnUp.type = 'button';
+      btnUp.className = 'btn btn-small';
+      btnUp.textContent = 'Lên';
+      btnUp.addEventListener('click', function () {
+        if (idx === 0) return;
+        var tmp = items[idx - 1];
+        items[idx - 1] = items[idx];
+        items[idx] = tmp;
+        render();
+      });
+
+      var btnDown = document.createElement('button');
+      btnDown.type = 'button';
+      btnDown.className = 'btn btn-small';
+      btnDown.textContent = 'Xuống';
+      btnDown.addEventListener('click', function () {
+        if (idx === items.length - 1) return;
+        var tmp = items[idx + 1];
+        items[idx + 1] = items[idx];
+        items[idx] = tmp;
+        render();
+      });
+
+      var btnDel = document.createElement('button');
+      btnDel.type = 'button';
+      btnDel.className = 'btn btn-small btn-danger';
+      btnDel.textContent = 'Xóa';
+      btnDel.addEventListener('click', function () {
+        if (window.confirm('Xóa mục #' + (idx + 1) + ' này? Nhớ bấm Lưu thay đổi để áp dụng.')) {
+          items.splice(idx, 1);
+          render();
+        }
+      });
+
+      head.appendChild(btnUp);
+      head.appendChild(btnDown);
+      head.appendChild(btnDel);
+      card.appendChild(head);
+
+      var grid = document.createElement('div');
+      grid.className = 'fields';
+      fields.forEach(function (f) { grid.appendChild(renderField(item, f)); });
+      card.appendChild(grid);
+      list.appendChild(card);
+    });
+
+    if (!items.length) {
+      var empty = document.createElement('p');
+      empty.className = 'hint';
+      empty.textContent = 'Chưa có mục nào. Bấm “+ Thêm mục mới” ở trên.';
+      list.appendChild(empty);
+    }
+  }
+
+  function save() {
+    var seen = {};
+    for (var i = 0; i < state.products.length; i++) {
+      var p = state.products[i];
+      if (!p.id || !p.name) {
+        var msg1 = 'Sản phẩm #' + (i + 1) + ' thiếu Mã sản phẩm hoặc Tên. Điền đủ rồi lưu lại.';
+        setStatus(msg1, false);
+        return Promise.reject(new Error(msg1));
+      }
+      if (seen[p.id]) {
+        var msg2 = 'Trùng Mã sản phẩm: ' + p.id + '. Mỗi sản phẩm phải có mã khác nhau.';
+        setStatus(msg2, false);
+        return Promise.reject(new Error(msg2));
+      }
+      seen[p.id] = true;
+    }
+    return fetch('/__admin/api/content', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(state)
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.error || 'Lưu lỗi');
+        setStatus('Đã lưu lúc ' + new Date().toLocaleTimeString('vi-VN') + '. Tải lại trang web để xem thay đổi.', true);
+      })
+      .catch(function (err) {
+        setStatus('Lưu lỗi: ' + err.message, false);
+        throw err;
+      });
+  }
+
+  /* ---------- Import Excel/CSV ---------- */
+  var IMPORT_ALIASES = {
+    id: ['id', 'ma san pham', 'ma', 'sku'],
+    name: ['ten san pham', 'ten', 'name', 'san pham'],
+    brand: ['thuong hieu', 'hang', 'brand', 'nha san xuat'],
+    series: ['series', 'model', 'ma model', 'dong may'],
+    image: ['anh', 'image', 'hinh anh', 'duong dan anh', 'link anh'],
+    description: ['mo ta', 'description', 'gioi thieu'],
+    power: ['cong suat', 'power', 'hp'],
+    head: ['cot ap', 'head', 'ap luc'],
+    flow: ['luu luong', 'flow'],
+    voltage: ['dien ap', 'voltage', 'nguon dien'],
+    origin: ['xuat xu', 'origin'],
+    warranty: ['bao hanh', 'warranty'],
+    priceNum: ['gia', 'gia ban', 'gia niem yet', 'don gia', 'price', 'gia ban (vnd)', 'gia vnd'],
+    group: ['nhom thiet bi', 'group', 'nhom'],
+    subGroup: ['nhom chi tiet', 'subgroup', 'loai thiet bi'],
+    hpRange: ['dai cong suat', 'hprange', 'muc cong suat'],
+    voltageCode: ['ma dien ap', 'voltagecode'],
+    bestseller: ['noi bat', 'bestseller', 'hang ban chay'],
+    category: ['nhom cong trinh', 'category', 'nhom'],
+    type: ['loai cong trinh', 'type', 'loai'],
+    title: ['tieu de', 'title', 'ten cong trinh', 'cong trinh'],
+    video: ['video', 'link video', 'duong dan video'],
+    location: ['dia diem', 'location'],
+    capacity: ['quy mo', 'capacity'],
+    equipment: ['thiet bi', 'equipment', 'thiet bi su dung']
+  };
+
+  var IMPORT_TEMPLATES = {
+    products: {
+      file: 'mau-san-pham.xlsx',
+      example: {
+        'Mã sản phẩm': 'may-bom-test',
+        'Tên sản phẩm': 'Máy bơm tăng áp Test 200W',
+        'Thương hiệu': 'Panasonic',
+        'Series / Model': 'A-TEST',
+        'Ảnh': '',
+        'Mô tả': 'Bơm tăng áp tự động cho nhà phố',
+        'Công suất': '200W (0.27 HP)',
+        'Cột áp': '27 m',
+        'Lưu lượng': '45 lít/phút',
+        'Điện áp': '220V / 1 pha',
+        'Xuất xứ': 'Indonesia',
+        'Bảo hành': '24 tháng',
+        'Giá bán (VNĐ)': 1680000,
+        'Nhóm thiết bị': 'may-bom-nuoc',
+        'Nhóm chi tiết': 'dan-dung',
+        'Dải công suất': 'duoi-1hp',
+        'Mã điện áp': '220v',
+        'Nổi bật': 'có'
+      }
+    },
+    projects: {
+      file: 'mau-cong-trinh.xlsx',
+      example: {
+        'Loại công trình': 'Cụm bơm tăng áp tòa nhà',
+        'Tiêu đề': 'Lắp đặt cụm bơm cho tòa nhà Test',
+        'Ảnh': '',
+        'Video': '',
+        'Địa điểm': 'Quận Tân Bình, TP.HCM',
+        'Quy mô': '2 × 5 HP',
+        'Thiết bị': 'Pentax CM + Tủ biến tần'
+      }
+    }
+  };
+
+  function normalizeHeader(s) {
+    return String(s == null ? '' : s)
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .replace(/[^a-z0-9]/g, '');
+  }
+
+  function setImportStatus(msg, ok) {
+    var el = document.getElementById('import-status');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = ok ? 'ok' : 'err';
+  }
+
+  function slugifyName(name) {
+    var slug = String(name || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    return slug || 'san-pham';
+  }
+
+  function uniqueSlug(base, items) {
+    var candidate = base;
+    var n = 2;
+    while (items.some(function (p) { return p.id === candidate; })) {
+      candidate = base + '-' + n;
+      n++;
+    }
+    return candidate;
+  }
+
+  function parseImportedValue(key, val, field) {
+    if (val == null) return val;
+    if (key === 'priceNum') {
+      if (val === '') return null;
+      if (typeof val === 'number') return Math.round(val);
+      var digits = String(val).replace(/[^\d]/g, '');
+      return digits ? parseInt(digits, 10) : null;
+    }
+    if (key === 'bestseller') {
+      if (typeof val === 'boolean') return val;
+      if (typeof val === 'number') return val !== 0;
+      return ['1', 'true', 'x', 'co', 'yes', 'y'].indexOf(normalizeHeader(val)) >= 0;
+    }
+    if (field && field.options) {
+      var s = String(val).trim();
+      for (var i = 0; i < field.options.length; i++) {
+        var opt = field.options[i];
+        if (s === opt.value || normalizeHeader(s) === normalizeHeader(opt.value) || normalizeHeader(s) === normalizeHeader(opt.label)) {
+          return opt.value;
+        }
+      }
+      return s;
+    }
+    if (key === 'image' || key === 'video') {
+      var mediaPath = String(val).trim();
+      if (mediaPath && mediaPath.indexOf(';') < 0 && mediaPath.indexOf('/') < 0 && mediaPath.indexOf('\\') < 0) {
+        return 'assets/images/uploads/' + mediaPath;
+      }
+      return mediaPath;
+    }
+    return String(val).trim();
+  }
+
+  function deriveHpRange(power) {
+    var hp = null;
+    var text = String(power || '');
+    var hpMatch = text.match(/([\d.,]+)\s*HP/i);
+    var wMatch = text.match(/([\d.,]+)\s*W\b/i);
+    if (hpMatch) hp = parseFloat(hpMatch[1].replace(',', '.'));
+    else if (wMatch) hp = parseFloat(wMatch[1].replace(',', '.')) / 1000;
+    if (hp == null || isNaN(hp)) return 'khac';
+    if (hp < 1) return 'duoi-1hp';
+    if (hp <= 5) return '1-5hp';
+    if (hp <= 20) return '5-20hp';
+    return 'tren-20hp';
+  }
+
+  function deriveVoltageCode(voltage) {
+    var s = String(voltage || '');
+    if (s.indexOf('380') >= 0) return '380v';
+    if (s.indexOf('24') >= 0) return '24v';
+    if (s.indexOf('220') >= 0) return '220v';
+    return 'co';
+  }
+
+  function importRows(rows) {
+    var tab = currentTab;
+    var fields = fieldsFor(tab);
+    var items = state[tab];
+    var fieldByKey = {};
+    fields.forEach(function (f) { fieldByKey[f.k] = f; });
+
+    var headerMap = {};
+    Object.keys(IMPORT_ALIASES).forEach(function (key) {
+      if (!fieldByKey[key] && key !== 'id') return;
+      IMPORT_ALIASES[key].forEach(function (alias) {
+        headerMap[normalizeHeader(alias)] = key;
+      });
+    });
+    fields.forEach(function (f) { headerMap[normalizeHeader(f.k)] = f.k; });
+
+    var mode = document.getElementById('import-mode').value;
+    var added = 0;
+    var updated = 0;
+    var skipped = 0;
+
+    rows.forEach(function (row) {
+      var obj = {};
+      var present = {};
+      Object.keys(row).forEach(function (h) {
+        var key = headerMap[normalizeHeader(h)];
+        if (!key) return;
+        obj[key] = parseImportedValue(key, row[h], fieldByKey[key]);
+        present[key] = true;
+      });
+
+      if (tab === 'products') {
+        if (!obj.name) { skipped++; return; }
+      } else if (!obj.title) {
+        skipped++;
+        return;
+      }
+
+      if (typeof obj.image === 'string' && obj.image.indexOf(';') >= 0) {
+        var parts = obj.image
+          .split(';')
+          .map(function (s) { return s.trim(); })
+          .filter(Boolean)
+          .map(function (s) {
+            return s.indexOf('/') < 0 && s.indexOf('\\') < 0 ? 'assets/images/uploads/' + s : s;
+          });
+        if (parts.length) {
+          obj.image = parts[0];
+          if (parts.length > 1) {
+            obj.images = parts.slice(1);
+            present.images = true;
+          }
+        }
+      }
+
+      var idx = -1;
+      if (mode === 'upsert') {
+        if (tab === 'products') {
+          if (present.id) idx = items.findIndex(function (p) { return p.id === obj.id; });
+          if (idx < 0 && present.name) idx = items.findIndex(function (p) { return p.name === obj.name; });
+        } else if (present.title) {
+          idx = items.findIndex(function (p) { return p.title === obj.title; });
+        }
+      }
+
+      if (idx >= 0) {
+        Object.keys(present).forEach(function (k) { items[idx][k] = obj[k]; });
+        updated++;
+        return;
+      }
+
+      var item = blankItem(tab);
+      Object.keys(present).forEach(function (k) { item[k] = obj[k]; });
+      if (tab === 'products') {
+        if (!item.id) item.id = uniqueSlug(slugifyName(item.name), items);
+        if (!present.hpRange) item.hpRange = deriveHpRange(item.power);
+        if (!present.voltageCode) item.voltageCode = deriveVoltageCode(item.voltage);
+        if (!present.priceNum) item.priceNum = null;
+        if (!present.bestseller) item.bestseller = false;
+      }
+      items.push(item);
+      added++;
+    });
+
+    return { total: rows.length, added: added, updated: updated, skipped: skipped };
+  }
+
+  function handleImportFile(file) {
+    if (!window.XLSX) {
+      setImportStatus('Chưa tải được thư viện đọc Excel (cần có internet). Kiểm tra mạng rồi thử lại.', false);
+      return;
+    }
+    setImportStatus('Đang đọc file...', true);
+    var readPromise = /\.csv$/i.test(file.name)
+      ? file.text().then(function (text) { return XLSX.read(text, { type: 'string' }); })
+      : file.arrayBuffer().then(function (buf) { return XLSX.read(buf, { type: 'array' }); });
+    readPromise
+      .then(function (wb) {
+        var ws = wb.Sheets[wb.SheetNames[0]];
+        if (!ws) throw new Error('File không có sheet nào');
+        var rows = XLSX.utils.sheet_to_json(ws, { defval: '', raw: true });
+        var result = importRows(rows);
+        render();
+        return save().then(function () {
+          setImportStatus(
+            'Đã nhập ' + result.total + ' dòng: thêm mới ' + result.added + ', cập nhật ' + result.updated + ', bỏ qua ' + result.skipped + ' (thiếu tên/mã/tiêu đề).',
+            result.skipped === 0
+          );
+        });
+      })
+      .catch(function (err) {
+        setImportStatus('Nhập lỗi: ' + err.message, false);
+      });
+  }
+
+  function downloadTemplate() {
+    if (!window.XLSX) {
+      setImportStatus('Chưa tải được thư viện Excel (cần có internet). Kiểm tra mạng rồi thử lại.', false);
+      return;
+    }
+    var t = IMPORT_TEMPLATES[currentTab] || IMPORT_TEMPLATES.products;
+    var ws = XLSX.utils.json_to_sheet([t.example]);
+    var wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Du lieu');
+    XLSX.writeFile(wb, t.file);
+  }
+
+  document.getElementById('btn-template').addEventListener('click', downloadTemplate);
+  document.getElementById('import-file').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (f) handleImportFile(f);
+    e.target.value = '';
+  });
+
+  /* ---------- Bulk media upload ---------- */
+  var bulkPaths = [];
+
+  function setBulkStatus(msg, ok) {
+    var el = document.getElementById('bulk-status');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = ok ? 'ok' : 'err';
+  }
+
+  function renderBulkList() {
+    var box = document.getElementById('bulk-list');
+    if (!box) return;
+    box.innerHTML = '';
+    bulkPaths.forEach(function (p) {
+      var wrap = document.createElement('div');
+      wrap.className = 'img-thumb';
+      var isVideo = /\.(mp4|webm|mov)$/i.test(p);
+      var media = isVideo ? document.createElement('video') : document.createElement('img');
+      media.className = 'img-preview show';
+      media.src = '/' + p;
+      if (isVideo) {
+        media.muted = true;
+        media.playsInline = true;
+        media.preload = 'metadata';
+      } else {
+        media.alt = '';
+      }
+      var pathText = document.createElement('span');
+      pathText.className = 'bulk-path';
+      pathText.textContent = p;
+      var copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'btn btn-small';
+      copyBtn.textContent = 'Chép đường dẫn';
+      copyBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(p).then(function () {
+            setBulkStatus('Đã chép: ' + p, true);
+          }, function () {
+            setBulkStatus('Đường dẫn: ' + p, true);
+          });
+        } else {
+          setBulkStatus('Đường dẫn: ' + p, true);
+        }
+      });
+      wrap.appendChild(media);
+      wrap.appendChild(pathText);
+      wrap.appendChild(copyBtn);
+      box.appendChild(wrap);
+    });
+  }
+
+  document.getElementById('bulk-files').addEventListener('change', function (e) {
+    var files = Array.prototype.slice.call(e.target.files || []);
+    e.target.value = '';
+    if (!files.length) return;
+    setBulkStatus('Đang tải lên ' + files.length + ' file...', true);
+    var failed = 0;
+    var chain = Promise.resolve();
+    files.forEach(function (file) {
+      chain = chain.then(function () {
+        return uploadFilePath(file)
+          .then(function (p) {
+            bulkPaths.push(p);
+            renderBulkList();
+          })
+          .catch(function () { failed++; });
+      });
+    });
+    chain.then(function () {
+      setBulkStatus(
+        'Đã tải xong: ' + (files.length - failed) + '/' + files.length + ' file vào assets/images/uploads/' + (failed ? ' — có ' + failed + ' file lỗi (HEIC cần đổi sang JPG)' : ''),
+        failed === 0
+      );
+    });
+  });
+
+  document.querySelectorAll('.tab-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      currentTab = btn.getAttribute('data-tab');
+      document.querySelectorAll('.tab-btn').forEach(function (b) {
+        b.classList.toggle('is-active', b === btn);
+      });
+      render();
+    });
+  });
+
+  document.getElementById('btn-add').addEventListener('click', function () {
+    state[currentTab].push(blankItem(currentTab));
+    render();
+  });
+
+  document.getElementById('btn-save').addEventListener('click', save);
+
+  fetch('/__admin/api/content')
+    .then(function (r) {
+      if (!r.ok) throw new Error('Không tải được dữ liệu (' + r.status + ')');
+      return r.json();
+    })
+    .then(function (data) {
+      state.products = data.products || [];
+      state.projects = data.projects || [];
+      state.serviceProjects = data.serviceProjects || [];
+      render();
+      setStatus('Đã tải dữ liệu local.', true);
+    })
+    .catch(function (err) {
+      setStatus('Lỗi tải dữ liệu: ' + err.message + ' — Hãy mở trang này qua server local (mo-admin.bat), không mở bằng file://.', false);
+    });
+})();
+</script>
+</body>
+</html>

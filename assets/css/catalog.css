@@ -1,0 +1,363 @@
+/* ==========================================================================
+   ĐẠI PHÁT PUMP — Phase 2: Product Catalog & Technical Filter Page Styles
+   Bright Water-Blue (#0099FF) & Light-Gray (#F4F5F7) Theme
+   ========================================================================== */
+
+/* 1. Breadcrumb Bar */
+.breadcrumb-bar {
+  background-color: var(--bg-surface-soft);
+  border-bottom: 1px solid var(--border-subtle);
+  padding-block: 10px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.breadcrumb-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.breadcrumb-list a {
+  color: var(--brand-sky-dark);
+  font-weight: 500;
+}
+
+.breadcrumb-list a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb-sep {
+  color: var(--ink-muted);
+}
+
+.breadcrumb-current {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+/* 2. Technical Filter Panel inside Left Sidebar */
+.filter-panel-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.filter-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.filter-select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  background-color: #FFFFFF;
+  font-size: 13px;
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+
+.filter-select:focus-visible {
+  outline: none;
+  border-color: var(--brand-sky);
+  box-shadow: 0 0 0 2px rgba(0, 153, 255, 0.16);
+}
+
+.filter-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-primary);
+  cursor: pointer;
+  padding-top: 2px;
+}
+
+.filter-checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--brand-sky);
+  cursor: pointer;
+}
+
+.filter-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.filter-reset-btn {
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.filter-reset-btn:hover {
+  border-color: var(--brand-sky);
+  color: var(--brand-sky-dark);
+  background-color: var(--bg-ice);
+}
+
+/* Mobile Filter Toggle (visible below 1024px) */
+.mobile-filter-bar {
+  display: none;
+  margin-bottom: 12px;
+}
+
+.mobile-filter-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border: 1.5px solid var(--brand-sky);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-ice);
+  color: var(--brand-navy);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: transform 0.12s ease;
+}
+
+@media (hover: hover) {
+  .mobile-filter-toggle:hover {
+    background-color: #DCEFFF;
+    border-color: var(--brand-sky-dark);
+  }
+}
+
+.mobile-filter-toggle:active {
+  transform: scale(0.98);
+}
+
+/* 3. Catalog Main Header Toolbar & Sort */
+.catalog-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background-color: transparent;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.catalog-toolbar-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
+  color: var(--brand-navy);
+  padding: 8px 2px 8px 12px;
+  border-left: 4px solid var(--brand-green);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.catalog-toolbar-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 6px 12px;
+}
+
+.catalog-count-badge {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.catalog-count-badge strong {
+  color: var(--brand-sky-dark);
+}
+
+.sort-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.sort-select {
+  padding: 6px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  background-color: #FFFFFF;
+  font-size: 13px;
+  color: var(--ink-primary);
+}
+
+/* 4. Active Filter Chips */
+.active-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.active-filters[hidden] {
+  display: none;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid #A9D9BC;
+  border-radius: var(--radius-xs);
+  background-color: var(--brand-green-soft);
+  color: var(--brand-navy);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.filter-chip-remove {
+  border: 0;
+  background: transparent;
+  padding: 0 2px;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--brand-sky-dark);
+}
+
+.filter-chip-remove:hover {
+  color: var(--accent-red);
+}
+
+.filter-chip-clear {
+  border: 1px solid var(--border-strong);
+  background-color: #FFFFFF;
+  border-radius: var(--radius-xs);
+  padding: 4px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-red);
+}
+
+.filter-chip-clear:hover {
+  background-color: var(--accent-red-soft);
+  border-color: var(--accent-red);
+}
+
+/* 5. Empty State & Technical Sizing Callout */
+.catalog-empty {
+  background-color: var(--bg-surface-soft);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 28px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.catalog-empty[hidden] {
+  display: none;
+}
+
+.catalog-empty h2,
+.catalog-empty h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--brand-navy);
+}
+
+.catalog-empty p {
+  font-size: 14px;
+  color: var(--ink-secondary);
+  max-width: 56ch;
+}
+
+.catalog-consult-banner {
+  background-color: var(--bg-ice);
+  border: 1px solid #C9D9F2;
+  border-left: 4px solid var(--brand-green);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.catalog-consult-banner h2,
+.catalog-consult-banner h3 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--brand-navy);
+  margin-bottom: 4px;
+}
+
+.catalog-consult-banner p {
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  max-width: 60ch;
+}
+
+.catalog-consult-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 1023px) {
+  .mobile-filter-bar {
+    display: block;
+  }
+
+  .catalog-sidebar.is-collapsed-mobile .filter-widget {
+    display: none;
+  }
+
+  .catalog-sidebar {
+    order: 1;
+  }
+
+  .catalog-main {
+    order: 2;
+  }
+
+  .catalog-sidebar.is-collapsed-mobile .sidebar-widget:not(.filter-widget) {
+    display: none;
+  }
+
+  .catalog-sidebar.is-open-mobile .sidebar-widget:not(.filter-widget) {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .catalog-toolbar-title {
+    width: 100%;
+  }
+
+  .catalog-toolbar-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

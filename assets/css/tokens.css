@@ -1,0 +1,301 @@
+/* ==========================================================================
+   ĐẠI PHÁT PUMP — Deep Navy Industrial Design System
+   Tham chiếu màu sắc/khung nhìn của Tân Hoàn Cầu (navy trầm, nền nhạt, viền mảnh)
+   ========================================================================== */
+
+:root {
+  /* Light-Mode Palette — calm slate-blue greys */
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #F3F5F9;
+  --bg-surface-soft: #F7F9FC;
+  --bg-ice: #EEF3FD;
+
+  --ink-primary: #1E2A3A;
+  --ink-secondary: #47536B;
+  --ink-muted: #5E6B7D;
+
+  /* Deep navy chủ đạo (tham chiếu #223F92) + xanh liên kết */
+  --brand-sky: #046BD2;
+  --brand-sky-mid: #2456A6;
+  --brand-sky-dark: #223F92;
+  --brand-navy: #16265C;
+
+  /* Logo green — nhận diện thương hiệu (màu chủ đạo lấy từ logo) */
+  --brand-green: #0FA14A;
+  --brand-green-dark: #0B7A38;
+  --brand-green-soft: #E9F6EE;
+
+  /* Functional Accents — đỏ đậm chỉ dùng cho giá/hotline */
+  --accent-red: #BE1E1E;
+  --accent-red-dark: #9E1616;
+  --accent-red-soft: #FDECEC;
+  --accent-yellow: #FFF066;
+
+  --zalo-blue: #0068FF;
+  --zalo-blue-dark: #0052CC;
+
+  --success-green: #0E7A45;
+  --success-bg: #ECFDF3;
+
+  /* Hairline borders — hơi ánh xanh */
+  --border-subtle: #DFE5EF;
+  --border-strong: #C3CEDD;
+  --border-brand: #046BD2;
+
+  /* Typography — Wix Madefor Display (giống Tân Hoàn Cầu), fallback Google Sans */
+  --font-display: 'Wix Madefor Display', 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Wix Madefor Display', 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Crisp Industrial Radii */
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --container-max: 1240px;
+
+  /* Subtle Light Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 2px 8px rgba(34, 63, 146, 0.10);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-primary);
+  background-color: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-family: var(--font-display);
+  color: var(--ink-primary);
+  line-height: 1.28;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+ul, ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a,
+button,
+select,
+input,
+textarea,
+[role="button"],
+[role="tab"] {
+  touch-action: manipulation;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-green-dark);
+  outline-offset: 2px;
+}
+
+[id] {
+  scroll-margin-top: 72px;
+}
+
+@media (max-width: 1023px) {
+  [id] {
+    scroll-margin-top: 16px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 16px;
+  z-index: 9999;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--brand-navy);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.skip-link:focus-visible {
+  top: 12px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+/* Shared Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 1.25;
+  transition: transform 0.12s ease;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background-color: var(--brand-sky-dark);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background-color: var(--brand-navy);
+}
+
+.btn-signal {
+  background-color: var(--accent-red);
+  color: #FFFFFF;
+}
+
+.btn-signal:hover {
+  background-color: var(--accent-red-dark);
+}
+
+.btn-outline-signal {
+  background-color: #FFFFFF;
+  color: var(--accent-red);
+  border-color: var(--accent-red);
+}
+
+.btn-outline-signal:hover {
+  background-color: var(--accent-red-soft);
+}
+
+.btn-outline-navy {
+  background-color: #FFFFFF;
+  color: var(--brand-sky-dark);
+  border-color: var(--brand-sky);
+}
+
+.btn-outline-navy:hover {
+  background-color: var(--bg-ice);
+}
+
+.btn-zalo {
+  background-color: var(--brand-sky-dark);
+  color: #FFFFFF;
+}
+
+.btn-zalo:hover {
+  background-color: var(--brand-navy);
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 12.5px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+[aria-invalid="true"] {
+  border-color: var(--accent-red) !important;
+  background-color: var(--accent-red-soft) !important;
+}
+
+/* Sticky bars must not show through an open modal or lightbox */
+body:has(.modal-backdrop.is-open) .mobile-sticky-bar,
+body:has(.modal-backdrop.is-open) .floating-dock,
+body:has(.lightbox-backdrop.is-open) .mobile-sticky-bar,
+body:has(.lightbox-backdrop.is-open) .floating-dock {
+  display: none !important;
+}
+
+.field-error {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-red-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

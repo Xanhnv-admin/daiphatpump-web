@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+# Repo GitHub thật của website Đại Phát Pump.
+backend:
+  name: github
+  repo: Xanhnv-admin/daiphatpump-web
+  branch: main
+
+media_folder: assets/images/uploads
+public_folder: assets/images/uploads
+
+collections:
+  - name: products
+    label: Sản phẩm
+    label_singular: Sản phẩm
+    file: content/products.json
+    identifier_field: id
+    summary: "{{name}}"
+    fields:
+      - { name: id, label: Mã sản phẩm, widget: string }
+      - { name: name, label: Tên sản phẩm, widget: string }
+      - { name: brand, label: Thương hiệu, widget: string }
+      - { name: series, label: "Series / Model", widget: string }
+      - { name: image, label: Ảnh sản phẩm, widget: image, required: false }
+      - name: images
+        label: Ảnh bổ sung
+        widget: list
+        required: false
+        field: { name: image, label: Ảnh, widget: image, required: false }
+      - { name: description, label: Mô tả ngắn, widget: text, required: false }
+      - { name: power, label: "Công suất (VD: 15 HP (11 kW))", widget: string }
+      - { name: head, label: "Cột áp (VD: 51 – 32 m)", widget: string }
+      - { name: flow, label: Lưu lượng, widget: string }
+      - { name: voltage, label: "Điện áp (VD: 380V / 3 pha)", widget: string }
+      - { name: origin, label: Xuất xứ, widget: string, required: false }
+      - { name: warranty, label: Bảo hành, widget: string, required: false }
+      - { name: priceNum, label: "Giá bán VNĐ (để trống = Liên hệ báo giá)", widget: number, value_type: int, required: false }
+      - name: group
+        label: Nhóm thiết bị
+        widget: select
+        options:
+          - { label: Máy bơm nước, value: may-bom-nuoc }
+          - { label: Phun sương & Tưới cây, value: phun-suong-tuoi }
+          - { label: Phụ kiện & Tủ điện, value: phu-kien-tu-dien }
+      - name: subGroup
+        label: Nhóm chi tiết
+        widget: select
+        options:
+          - { label: Bơm dân dụng & tăng áp, value: dan-dung }
+          - { label: Bơm công nghiệp ly tâm, value: cong-nghiep }
+          - { label: Bơm chữa cháy PCCC, value: pccc }
+          - { label: Bơm chìm hút bùn / thải, value: bom-chim }
+          - { label: Máy phun sương làm mát, value: phun-suong }
+          - { label: Hệ thống tưới cây tự động, value: tuoi-cay }
+          - { label: Bình tích áp & Phụ kiện, value: phu-kien }
+          - { label: Tủ điện điều khiển cụm bơm, value: tu-dien }
+      - name: hpRange
+        label: Dải công suất
+        widget: select
+        options:
+          - { label: Dưới 1 HP (Dân dụng / Phun sương), value: duoi-1hp }
+          - { label: Từ 1 – 5 HP, value: 1-5hp }
+          - { label: Từ 5 – 20 HP, value: 5-20hp }
+          - { label: Trên 20 HP (Công nghiệp / PCCC), value: tren-20hp }
+          - { label: Phụ kiện / Van / Tủ điện, value: khac }
+      - name: voltageCode
+        label: Mã điện áp cho bộ lọc
+        widget: select
+        options:
+          - { label: 220V (1 pha), value: 220v }
+          - { label: 380V (3 pha), value: 380v }
+          - { label: 24V (An toàn / Van từ), value: 24v }
+          - { label: Cơ khí (Không dùng điện), value: co }
+      - { name: bestseller, label: Sản phẩm nổi bật, widget: boolean, required: false, default: false }
+
+  - name: projects
+    label: Công trình trang chủ
+    label_singular: Công trình
+    file: content/projects.json
+    identifier_field: title
+    summary: "{{title}}"
+    fields:
+      - { name: type, label: Loại công trình, widget: string }
+      - { name: title, label: Tiêu đề, widget: string }
+      - { name: image, label: Ảnh công trình, widget: image, required: false }
+      - name: images
+        label: Ảnh bổ sung
+        widget: list
+        required: false
+        field: { name: image, label: Ảnh, widget: image, required: false }
+      - { name: video, label: Video công trình (mp4/webm, tùy chọn), widget: file, required: false }
+      - { name: location, label: Địa điểm, widget: string }
+      - { name: capacity, label: Quy mô, widget: string }
+      - { name: equipment, label: Thiết bị, widget: string }
+
+  - name: service_projects
+    label: Công trình trang Dịch vụ
+    label_singular: Công trình dịch vụ
+    file: content/service-projects.json
+    identifier_field: title
+    summary: "{{title}}"
+    fields:
+      - name: category
+        label: Nhóm công trình
+        widget: select
+        options:
+          - { label: Cụm bơm tòa nhà, value: toa-nha }
+          - { label: Trạm bơm PCCC, value: pccc }
+          - { label: Tưới tự động, value: tuoi-cay }
+          - { label: Phun sương công nghiệp, value: phun-suong }
+      - { name: type, label: Loại công trình, widget: string }
+      - { name: title, label: Tiêu đề, widget: string }
+      - { name: image, label: Ảnh công trình, widget: image, required: false }
+      - name: images
+        label: Ảnh bổ sung
+        widget: list
+        required: false
+        field: { name: image, label: Ảnh, widget: image, required: false }
+      - { name: video, label: Video công trình (mp4/webm, tùy chọn), widget: file, required: false }
+      - { name: location, label: Địa điểm, widget: string }
+      - { name: capacity, label: Quy mô, widget: string }
+      - { name: equipment, label: Thiết bị, widget: string }
