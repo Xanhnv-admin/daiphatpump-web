@@ -191,3 +191,22 @@ body {
   .search-select { font-size: 13px; padding: 9px 6px; }
   .product-card-actions .btn { font-size: 10.5px; }
 }
+
+/* Embedded map: transparent link over Google's "Open in Maps" button so
+   clicking it opens the exact business place page */
+.map-embed-wrap { position: relative; }
+.map-embed-wrap iframe { display: block; }
+.map-open-place {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 200px;
+  height: 44px;
+  z-index: 5;
+  cursor: pointer;
+}
+.map-open-place:focus-visible {
+  outline: 3px solid #223F92;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
