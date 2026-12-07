@@ -2,7 +2,7 @@
    ĐẠI PHÁT PUMP — Bright Layout: Topbar, Header, Nav, Sidebar & Light Footer
    ========================================================================== */
 
-/* 1. Top Utility Bar — Bright Water Blue (#0099FF) like cuongthinhvuong.vn */
+/* 1. Top Utility Bar — Bright Water Blue (#0099FF) */
 .topbar {
   background-color: var(--brand-sky-dark);
   color: #FFFFFF;
@@ -604,7 +604,7 @@
   margin-top: 3px;
 }
 
-/* 5. Light Footer (#F4F5F7 + #FFFFFF Copyright Bar) like cuongthinhvuong.vn */
+/* 5. Light Footer (#F4F5F7 + #FFFFFF Copyright Bar) */
 .site-footer {
   background-color: var(--bg-surface);
   color: var(--ink-secondary);
